@@ -123,12 +123,18 @@ Digest мультиарх-индекса тега `sha-72ec313`:
   `pip check` чистый до и после.
 
 **Подтверждено прогонами 10.12.2026:** репозиторий `Azas1K/mlops-hw1-oip` создан, воркфлоу лежит
-в `.github/workflows/` и запускается на push в `main`. Три зелёных прогона:
+в `.github/workflows/` и запускается на push в `main`. Прогоны зелёные, в том числе
 [48553858453](https://github.com/Azas1K/mlops-hw1-oip/actions/runs/48553858453) — первая публикация,
 [48555147230](https://github.com/Azas1K/mlops-hw1-oip/actions/runs/48555147230) — мультиарх-сборка,
-[48556617397](https://github.com/Azas1K/mlops-hw1-oip/actions/runs/48556617397) — обновление документации.
+[48557096746](https://github.com/Azas1K/mlops-hw1-oip/actions/runs/48557096746) — обновление документации.
 Оба джоба, «Unit tests (REST + gRPC)» и «Build, check, fuzz, push», проходят; пуш в GHCR, SBOM
 и provenance-аттестации выполняются.
+
+Коммиты, которые меняют только markdown, сборку не запускают: `paths-ignore: ["**.md"]` на `push`
+и `pull_request`. Полная сборка публикует образ и собирает arm64 через эмуляцию QEMU (около пяти
+минут), а документация на содержимое образа не влияет. Правка документации вместе с кодом прогон
+не отменяет. Оговорка: фильтр действует и на пуш тега, поэтому тег `v*` надо ставить на коммит
+с кодом либо запускать релизную сборку вручную через *Actions → Run workflow*.
 
 Одна правка по итогам первого прогона: он опубликовал образ только под `linux/amd64`, и
 `docker pull` на Apple Silicon падал с `no matching manifest for linux/arm64/v8`. В коммите
