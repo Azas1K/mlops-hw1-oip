@@ -15,15 +15,40 @@
 | CI/CD | `https://github.com/Azas1K/mlops-hw1-oip/actions/workflows/ci-cd.yml` |
 | Модель | [onnxmodelzoo/mnist-12](https://huggingface.co/onnxmodelzoo/mnist-12) |
 
-> **[ГЛЕБ: заполнить]** после публикации подставь сюда фактические значения и вычеркни этот блок:
->
-> - [ ] ссылки выше открываются (репозиторий публичный);
-> - [ ] **digest образа:** `sha256:…` — из лога CI, шаг *Summary* или *Push image*;
-> - [ ] **размер образа:** `…` МБ — из лога CI, шаг *Check image size < 1 GB*;
-> - [ ] **дата сборки:** `…` — дата успешного прогона workflow;
-> - [ ] **тег, который сдаёшь:** `latest` или конкретный `sha-xxxxxxx` (воспроизводимее);
-> - [ ] пакет в GHCR переключён в **Public** (руками, см. README → «Публикация»);
-> - [ ] `docker pull` без логина работает.
+## Фактические данные опубликованной сборки
+
+Репозиторий создан и запушен **10.12.2026**, прогон CI/CD зелёный:
+[run 48553858453](https://github.com/Azas1K/mlops-hw1-oip/actions/runs/48553858453)
+(«Unit tests (REST + gRPC)» 31 с, «Build, check, fuzz, push» 3 м 30 с).
+
+| | |
+|---|---|
+| Коммит | `d2c3492e7e79ff24b6e8cfec0d01afa8cee0356c` |
+| **Digest образа** | `sha256:1961a29a7d65ce2b3148047877df2ce7340d4fcbda2d8c00efc6048f7a7b5e14` |
+| **Размер образа** | **76 МиБ** при лимите 1 ГБ (шаг CI «Check image size < 1 GB», `docker image inspect --format '{{.Size}}'`) |
+| **Дата сборки** | `2026-12-10T13:14:06.841Z` (метка `org.opencontainers.image.created`) |
+| Теги в GHCR | `latest` и `sha-d2c3492` |
+| **Тег для сдачи** | `sha-d2c3492` — воспроизводимее, чем `latest`, и привязан к конкретному коммиту |
+
+Образ по digest (самая строгая форма ссылки):
+
+```
+ghcr.io/azas1k/mlops-hw1-oip@sha256:1961a29a7d65ce2b3148047877df2ce7340d4fcbda2d8c00efc6048f7a7b5e14
+```
+
+- [x] репозиторий публичный, ссылки выше открываются;
+- [x] CI/CD прогнан и зелёный, образ запушен в GHCR;
+- [ ] **[ГЛЕБ: один шаг руками]** пакет в GHCR переключить в **Public**:
+      https://github.com/users/Azas1K/packages/container/mlops-hw1-oip/settings
+      → Danger Zone → Change visibility → Public.
+      Проверено 10.12.2026: анонимный запрос манифеста отвечает **401**, то есть пакет
+      пока приватный. Через CLI не переключается — нужен отдельный PAT с правом
+      `write:packages`, у рабочего токена его нет;
+- [ ] после переключения — `docker pull` без логина (проверяется одной командой ниже).
+
+```bash
+docker logout ghcr.io && docker pull ghcr.io/azas1k/mlops-hw1-oip:sha-d2c3492
+```
 
 ## Как запустить и проверить
 
